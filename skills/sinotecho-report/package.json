@@ -1,0 +1,18 @@
+{
+  "name": "@sinotecho/report-cli",
+  "version": "0.2.0",
+  "description": "天工 BI 报表的 JSON 编译和创建工具",
+  "type": "module",
+  "bin": {
+    "sinotecho-report": "scripts/sinotecho-report.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "SKILL.md",
+    "site.json",
+    "references",
+    "scripts"
+  ]
+}
