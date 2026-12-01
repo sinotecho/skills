@@ -1,0 +1,39 @@
+{
+  "requestId": "e17d81cf-38a3-4d6c-b7b9-1253a57b64f1",
+  "name": "车间交叉统计与领料单",
+  "orientation": "landscape",
+  "data": {
+    "metrics": [
+      {"dept": "印刷", "shift": "白班", "qty": 0},
+      {"dept": "印刷", "shift": "夜班", "qty": 12},
+      {"dept": "装订", "shift": "白班", "qty": 8},
+      {"dept": "装订", "shift": "夜班", "qty": 6}
+    ],
+    "orders": [
+      {"orderNo": "L-001", "lines": [{"item": "胶印纸", "qty": 10}, {"item": "油墨", "qty": 0}]},
+      {"orderNo": "L-002", "lines": [{"item": "覆膜", "qty": 5}]}
+    ]
+  },
+  "sheets": [
+    {
+      "name": "交叉统计",
+      "rows": [
+        [{"v": "车间产量日报", "bl": 1, "ht": 0, "fs": 18}, null, null],
+        ["车间", {"bind": "metrics[].shift", "mode": "groupRight"}],
+        [{"bind": "metrics[].dept", "mode": "group"}, {"bind": "metrics[].qty", "mode": "dynamic", "sinoDataExpansion": {"version": 1, "aggregate": "SUM"}}]
+      ],
+      "merges": ["A1:C1"],
+      "columnWidths": [150, 130, 130]
+    },
+    {
+      "name": "领料单",
+      "rows": [
+        ["领料单号", {"bind": "orders[].orderNo"}],
+        ["物料", "数量"],
+        [{"v": "{{orders[].lines[].item}}"}, {"v": "{{orders[].lines[].qty}}"}]
+      ],
+      "loops": [{"id": "orders", "source": "orders", "range": "A1:B3", "gapRows": 1, "pageEach": true}],
+      "columnWidths": [200, 110]
+    }
+  ]
+}
